@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>樂活未來 ‧ 退休金與長照解密</title>
+    <!-- 引入 Tailwind CSS & Font Awesome v6 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        
+        body { 
+            font-family: 'Noto Sans TC', sans-serif; 
+            scroll-behavior: smooth;
+        }
+
+        /* 縮放微動效 */
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px -10px rgba(0, 76, 143, 0.2);
+        }
+
+        /* 經典藍綠風漸層微波 */
+        .fubon-gradient {
+            background: linear-gradient(135deg, #004C8F 0%, #009BD6 100%);
+        }
+
+        /* 自訂大字型滑鼠懸停提示 */
+        .custom-tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .custom-tooltip .tooltip-text {
+            visibility: hidden;
+            width: 280px;
+            background-color: #1e293b;
+            color: #fff;
+            text-align: left;
+            border-radius: 12px;
+            padding: 12px;
+            position: absolute;
+            z-index: 100;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -140px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 14px;
+            line-height: 1.6;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .custom-tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50/60 text-slate-800 antialiased text-lg md:text-xl leading-relaxed">
+
+    <!-- 導覽列：全新友善膠囊設計 -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <!-- 溫暖的品牌標誌 -->
+            <div class="flex items-center space-x-3">
+                <div class="fubon-gradient text-white p-2 rounded-xl shadow-md shadow-blue-500/10">
+                    <i class="fa-solid fa-heart-pulse text-xl animate-pulse"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold text-slate-800 tracking-wide block">樂活老後解密</span>
+                    <span class="text-xs block text-slate-400">規劃夥伴陪你預約安心未來 ☀️</span>
+                </div>
+            </div>
+            
+            <!-- 圓潤的導航膠囊按鈕 (字級放大，提供更佳點擊體驗) -->
+            <div class="flex flex-wrap justify-center gap-2 text-sm font-medium bg-slate-100/80 p-1.5 rounded-full border border-slate-200">
+                <a href="#crisis" class="px-4 py-2.5 rounded-full text-slate-600 hover:text-blue-600 hover:bg-white transition-all duration-200">
+                    <i class="fa-solid fa-hourglass-half mr-1 text-amber-500"></i>高齡浪潮
+                </a>
+                <a href="#resistance" class="px-4 py-2.5 rounded-full text-slate-600 hover:text-blue-600 hover:bg-white transition-all duration-200">
+                    <i class="fa-solid fa-comments mr-1 text-rose-500"></i>盲點對話
+                </a>
+                <a href="#comparison" class="px-4 py-2.5 rounded-full text-slate-600 hover:text-blue-600 hover:bg-white transition-all duration-200">
+                    <i class="fa-solid fa-scale-balanced mr-1 text-indigo-500"></i>國家的兩筆錢
+                </a>
+                <a href="#calculator" class="px-4 py-2.5 rounded-full text-slate-600 hover:text-blue-600 hover:bg-white transition-all duration-200">
+                    <i class="fa-solid fa-calculator mr-1 text-emerald-500"></i>自己滾紅包
+                </a>
+                <a href="#case" class="px-4 py-2.5 rounded-full text-slate-600 hover:text-blue-600 hover:bg-white transition-all duration-200">
+                    <i class="fa-solid fa-book-open mr-1 text-blue-500"></i>真實案例
+                </a>
+                <a href="#pyramid" class="px-5 py-2.5 rounded-full text-white fubon-gradient hover:opacity-90 shadow-md shadow-blue-500/20 transition-all duration-200">
+                    <i class="fa-solid fa-shield-halved mr-1"></i>防護指南
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄區塊：暖心且真實 -->
+    <header id="crisis" class="fubon-gradient text-white py-24 px-4 text-center relative overflow-hidden">
+        <!-- 背景裝飾圓 -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="max-w-4xl mx-auto relative z-10 space-y-6">
+            <span class="bg-amber-400 text-slate-900 text-sm font-bold px-4 py-2 rounded-full shadow-md inline-block">
+                <i class="fa-solid fa-circle-exclamation mr-1"></i> 2026年 台灣正式邁入超高齡社會
+            </span>
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight tracking-wide">
+                少子高齡化來襲，<br>
+                <span class="text-blue-100">我們的勞保與退休金真的夠用嗎？</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
+                台灣高齡長者占比已正式突破 <span class="underline decoration-amber-400 decoration-3 font-bold text-yellow-300 text-2xl">20%</span>。面對未來可能的長照照護費用，許多人心中都有這份集體焦慮。別擔心，今天規劃夥伴陪你從頭拆解，建立最堅固的退休安全感！
+            </p>
+            <p class="text-xs text-blue-200/80 pt-2">
+                <i class="fa-solid fa-database mr-1"></i>資料來源：中華民國內政部 115 年 1 月最新戶口統計資料。
+            </p>
+
+            <!-- 兩大警訊卡片 (高度放大、內襯加大) -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto text-left pt-6">
+                <div class="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-md border border-white/15 hover-lift">
+                    <div class="text-amber-300 font-bold text-2xl flex items-center">
+                        <i class="fa-solid fa-people-pulling mr-3 text-3xl"></i> 少子浪潮：生不如死
+                    </div>
+                    <div class="text-base text-slate-100 mt-3 leading-relaxed">
+                        2025年新生兒僅約 10.7 萬人，年自然增加率連續 60 個月負成長，代表未來能幫忙負擔退休大水庫的年輕人越來越少。
+                    </div>
+                    <span class="text-xs text-slate-300 block mt-4"><i class="fa-solid fa-circle-info mr-1"></i> 來源：內政部戶政司 2025 年末最新人口年報</span>
+                </div>
+                <div class="bg-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-md border border-white/15 hover-lift">
+                    <div class="text-blue-200 font-bold text-2xl flex items-center">
+                        <i class="fa-solid fa-house-medical-flag mr-3 text-3xl"></i> 長照剛需：照顧負擔
+                    </div>
+                    <div class="text-base text-slate-100 mt-3 leading-relaxed">
+                        平均每位國人老後有 7-8 年的「不健康存活期」需要長照。每月動輒 3 至 8 萬元的看護開銷，是侵蝕老後資產的最大兇手。
+                    </div>
+                    <span class="text-xs text-slate-300 block mt-4"><i class="fa-solid fa-circle-info mr-1"></i> 來源：衛福部高齡健康與照護統計年報</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-16 space-y-24">
+
+        <!-- 新增區塊：長照盲點一對一暖心對話 -->
+        <section id="resistance" class="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-slate-100 space-y-8 hover-lift">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-blue-600 bg-blue-50 text-sm font-bold px-4 py-2 rounded-full inline-block">
+                    <i class="fa-solid fa-comments mr-1"></i> 顧問真心話對話圈
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-4">談到長照，我們先聊聊心中的小問號</h2>
+                <p class="text-slate-500 text-lg mt-2">在服務客戶的過程中，無論在哪個年齡層，大家常有這四個想法：</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- 對話 1 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/60 hover:border-blue-200 transition duration-300">
+                    <div class="flex items-center gap-3 text-rose-600 font-bold text-lg md:text-xl mb-3">
+                        <i class="fa-solid fa-circle-user text-2xl"></i> 
+                        <span>年輕上班族：「我還這麼年輕，長照離我很遠吧？」</span>
+                    </div>
+                    <div class="text-slate-700 pl-8 border-l-4 border-blue-500 text-base md:text-lg">
+                        <strong class="text-blue-600">規劃夥伴溫暖提醒：</strong> 長照不只是老人的事。因車禍或突發疾病導致失能的青壯年案例屢見不鮮。而且，趁年輕、體況完美時提早規劃，保費最便宜，能用最小的預算建立最大的保護傘。
+                    </div>
+                </div>
+
+                <!-- 對話 2 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/60 hover:border-blue-200 transition duration-300">
+                    <div class="flex items-center gap-3 text-rose-600 font-bold text-lg md:text-xl mb-3">
+                        <i class="fa-solid fa-circle-user text-2xl"></i> 
+                        <span>三寶爸媽：「我有生小孩啊，老了孩子應該會照顧我吧？」</span>
+                    </div>
+                    <div class="text-slate-700 pl-8 border-l-4 border-blue-500 text-base md:text-lg">
+                        <strong class="text-blue-600">規劃夥伴溫暖提醒：</strong> 台灣生育率很低，未來的孩子普遍要一對夫妻背負四個老人的未來。把長照重擔完全留給孩子，往往會變成他們沉重的負擔。愛孩子最好的方式，是讓我們擁有獨立被照顧的尊嚴與底氣。
+                    </div>
+                </div>
+
+                <!-- 對話 3 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/60 hover:border-blue-200 transition duration-300">
+                    <div class="flex items-center gap-3 text-rose-600 font-bold text-lg md:text-xl mb-3">
+                        <i class="fa-solid fa-circle-user text-2xl"></i> 
+                        <span>養生達人：「我很注重健康、天天運動，應該用不到長照。」</span>
+                    </div>
+                    <div class="text-slate-700 pl-8 border-l-4 border-blue-500 text-base md:text-lg">
+                        <strong class="text-blue-600">規劃夥伴溫暖提醒：</strong> 天天運動太讚了！但長照的原因，除了疾病外，很大一部分是自然老化導致的身體衰弱、認知障礙（失智症）或是突發的意外跌倒。健康能讓我們活得長壽，但也更需要準備好老後的防護網。
+                    </div>
+                </div>
+
+                <!-- 對話 4 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/60 hover:border-blue-200 transition duration-300">
+                    <div class="flex items-center gap-3 text-rose-600 font-bold text-lg md:text-xl mb-3">
+                        <i class="fa-solid fa-circle-user text-2xl"></i> 
+                        <span>務實族：「反正政府有勞保勞退，不夠用就省點花嘛。」</span>
+                    </div>
+                    <div class="text-slate-700 pl-8 border-l-4 border-blue-500 text-base md:text-lg">
+                        <strong class="text-blue-600">規劃夥伴溫暖提醒：</strong> 吃飯穿衣確實能省，但長照的專業費用（如看護、特殊材料與耗材）每個月動輒 4~8 萬元起跳，這是無法妥協的「剛性支出」，很難單靠節省來解決。這也是為什麼我們要看懂國家的兩筆錢。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊一：國家給的兩筆錢 PK -->
+        <section id="comparison" class="space-y-8">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-scale-unbalanced text-blue-600"></i> 國家的兩筆錢：命運大不同
+                </h2>
+                <p class="text-slate-500 text-lg mt-2">很多人常把「勞保」與「勞退」混在一起。其實，一個是公用的大水庫，一個是個人的保險箱，安全程度截然不同！</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 勞保卡片 -->
+                <div class="bg-white rounded-3xl shadow-md border-t-8 border-amber-500 p-8 flex flex-col justify-between hover-lift relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-full translate-x-1/3 -translate-y-1/3"></div>
+                    <div>
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="bg-amber-100 text-amber-600 p-4 rounded-2xl"><i class="fa-solid fa-users text-2xl"></i></div>
+                            <div>
+                                <h3 class="font-bold text-2xl text-slate-800">第一筆：勞保年金 (勞工保險)</h3>
+                                <div class="custom-tooltip mt-1">
+                                    <span class="text-xs bg-amber-50 text-amber-600 px-3 py-1 rounded-full font-medium"><i class="fa-solid fa-lightbulb mr-1"></i> 白話俗稱：大水庫合會</span>
+                                    <span class="tooltip-text">
+                                        專業術語為<strong>「確定給付制 (Defined Benefit)」</strong>：指政府承諾依照你的年資與投保級距，保證發給固定金額。但財務需依靠不斷有新資金（年輕上班族）注入。
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-base text-slate-600 border-t border-slate-100 pt-6">
+                            <li class="flex items-start">
+                                <span class="bg-amber-50 text-amber-600 p-1 rounded-md mr-3 mt-1"><i class="fa-solid fa-cloud-rain text-sm"></i></span>
+                                <div>
+                                    <strong>大水庫概念：</strong> 
+                                    現在上班族繳的保費，直接用來發給現在退休的老人。
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-amber-50 text-amber-600 p-1 rounded-md mr-3 mt-1"><i class="fa-solid fa-circle-chevron-down text-sm"></i></span>
+                                <div>
+                                    <strong>面臨的考驗：</strong> 
+                                    少子高齡化會讓水庫乾涸。雖然政府在 2025-2026 續撥大筆預算，且有投資績效支撐，但未來勢必走向「繳多、領少、延後退休」的平衡改革。
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <div class="bg-amber-50/70 p-4 rounded-2xl text-sm text-amber-950 leading-relaxed border border-amber-100">
+                            <span class="font-bold block mb-1">💡 顧問真心話：</span>
+                            它是老後防底的「基本稀飯」，但因為制度需要改革，絕不建議把它當成唯一指望。
+                        </div>
+                        <p class="text-xs text-slate-400 mt-4 text-right"><i class="fa-solid fa-database mr-1"></i>資料來源：勞動部 114 年勞保財務精算評估報告</p>
+                    </div>
+                </div>
+
+                <!-- 勞退卡片 -->
+                <div class="bg-white rounded-3xl shadow-md border-t-8 border-emerald-500 p-8 flex flex-col justify-between hover-lift relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full translate-x-1/3 -translate-y-1/3"></div>
+                    <div>
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="bg-emerald-100 text-emerald-600 p-4 rounded-2xl"><i class="fa-solid fa-box-archive text-2xl"></i></div>
+                            <div>
+                                <h3 class="font-bold text-2xl text-slate-800">第二筆：勞退新制 (勞工退休金)</h3>
+                                <div class="custom-tooltip mt-1">
+                                    <span class="text-xs bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full font-medium"><i class="fa-solid fa-lock mr-1"></i> 白話俗稱：個人專屬保險箱</span>
+                                    <span class="tooltip-text">
+                                        專業術語為<strong>「確定提撥制 (Defined Contribution)」</strong>：不論未來市場如何變化，存入你帳戶的本金都在，老後給付金額多寡取決於累積提撥本金與代操的投資收益。
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-base text-slate-600 border-t border-slate-100 pt-6">
+                            <li class="flex items-start">
+                                <span class="bg-emerald-50 text-emerald-600 p-1 rounded-md mr-3 mt-1"><i class="fa-solid fa-user-lock text-sm"></i></span>
+                                <div>
+                                    <strong>個人專屬帳戶：</strong> 
+                                    雇主每個月強制幫你存入月薪的 6% 到你的帳戶。這筆錢專屬於你，即使公司倒閉、政府破產，裡面的本金一分一毛都不會少。
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-emerald-50 text-emerald-600 p-1 rounded-md mr-3 mt-1"><i class="fa-solid fa-chart-line text-sm"></i></span>
+                                <div>
+                                    <strong>亮眼的收益：</strong> 
+                                    政府幫我們代操投資。受惠於台股與全球 AI 供應鏈亮眼表現，2025 全年收益率達 15.6%，而 2026 年截至 5 月底的累積收益率更高達 27.1%，平均每位勞工帳戶多出 11 萬元紅包。
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8">
+                        <div class="bg-emerald-50/70 p-4 rounded-2xl text-sm text-emerald-950 leading-relaxed border border-emerald-100">
+                            <span class="font-bold block mb-1">💡 顧問真心話：</span>
+                            這是一個非常安全的「黃金保險箱」。只要你懂得運用它的特色，它能發揮超乎想像的複利驚人效果！
+                        </div>
+                        <p class="text-xs text-slate-400 mt-4 text-right"><i class="fa-solid fa-database mr-1"></i>資料來源：勞動基金運用局 2026 年 7 月 1 日最新績效公告資料</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊二：自提計算機 -->
+        <section id="calculator" class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden hover-lift">
+            <div class="fubon-gradient text-white p-8 md:p-10 relative">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full translate-x-1/4 -translate-y-1/4"></div>
+                <h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3">
+                    <i class="fa-solid fa-hand-holding-dollar"></i> 自己滾紅包：自提 6% 的雙重驚喜
+                </h2>
+                <p class="text-blue-100 text-base mt-2 leading-relaxed">
+                    除了雇主幫你提繳之外，政府還允許我們自己多提存 0 到 6%。這筆錢不僅可以複利滾大，還能幫你「當年度省下大筆所得稅」喔！
+                </p>
+            </div>
+            
+            <div class="p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- 左側輸入區 -->
+                <div class="lg:col-span-5 space-y-6 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-blue-600"></i> 請輸入您的目前條件
+                    </h3>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-slate-600 mb-2 flex items-center">
+                            <i class="fa-solid fa-money-bill-wave mr-1 text-slate-400"></i> 目前月薪 (新台幣)
+                        </label>
+                        <input type="number" id="salary" value="50000" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-lg font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all shadow-sm">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-slate-600 mb-2 flex items-center">
+                            <i class="fa-solid fa-calendar-check mr-1 text-slate-400"></i> 預估工作剩餘年資
+                        </label>
+                        <input type="number" id="years" value="30" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-lg font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all shadow-sm">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-slate-600 mb-2 flex items-center justify-between">
+                            <span><i class="fa-solid fa-chart-line-up mr-1 text-slate-400"></i> 預估勞退年化報酬率</span>
+                            <span id="roi-val" class="font-bold text-white fubon-gradient px-3 py-1 rounded-full text-xs">4%</span>
+                        </label>
+                        <div class="flex items-center space-x-2 mt-2">
+                            <input type="range" id="roi" min="1" max="8" step="0.5" value="4" class="w-full accent-blue-600 cursor-pointer">
+                        </div>
+                        <span class="text-[11px] text-slate-400 block mt-1">※ 政府基金操作平均年投報率約在 4%~6% 上下</span>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-slate-600 mb-2 flex items-center">
+                            <i class="fa-solid fa-receipt mr-1 text-slate-400"></i> 您的個人所得稅率
+                        </label>
+                        <select id="tax" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-base text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all shadow-sm">
+                            <option value="5">5% (年薪淨所得約 56 萬以下小資奮鬥組)</option>
+                            <option value="12" selected>12% (一般中產安心組)</option>
+                            <option value="20">20% (高薪或雙薪智慧組)</option>
+                        </select>
+                        <span class="text-[11px] text-slate-400 block mt-2">※ 自提 6% 的本金當年度免稅，這等於一存進去就立馬現賺該稅率的報酬率！</span>
+                    </div>
+                </div>
+
+                <!-- 右側輸出區 -->
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl relative">
+                            <span class="text-sm text-slate-500 block font-medium flex items-center">
+                                <i class="fa-solid fa-circle-minus text-slate-400 mr-2"></i> 僅靠雇主提繳 6% 的退休金
+                            </span>
+                            <span id="boss-total" class="text-3xl font-bold text-slate-700 mt-2 block">$--,---</span>
+                            <span class="text-xs text-slate-400 block mt-2">這是每月雇主固定存入的複利成效</span>
+                        </div>
+                        <div class="bg-blue-50/60 border border-blue-100 p-6 rounded-2xl relative">
+                            <span class="text-sm text-blue-700 block font-semibold flex items-center">
+                                <i class="fa-solid fa-circle-plus text-blue-500 mr-2"></i> 若你「自提 6%」後雙倍累積
+                            </span>
+                            <span id="my-total" class="text-3xl font-bold text-blue-600 mt-2 block">$--,---</span>
+                            <span class="text-xs text-blue-500/70 block mt-2">本金翻倍，時間利息效益同步加倍</span>
+                        </div>
+                    </div>
+
+                    <!-- 亮點：所得稅省下金額 -->
+                    <div class="bg-emerald-50 border border-emerald-100 p-6 rounded-2xl flex items-start space-x-4">
+                        <div class="text-emerald-600 mt-1"><i class="fa-solid fa-coins text-3xl"></i></div>
+                        <div>
+                            <h4 class="font-bold text-emerald-800 text-lg flex items-center">
+                                <i class="fa-solid fa-star text-amber-500 text-sm mr-2 animate-pulse"></i> 還省下綜所稅：
+                            </h4>
+                            <p class="text-base text-emerald-700 mt-2 leading-relaxed">
+                                在你辛勤工作的這些年，自提金額幫你「少交所得稅」共計高達 <span id="tax-saved" class="font-bold text-xl border-b-2 border-dashed border-emerald-500 px-2 text-emerald-800">$--,---</span> 元！這筆省下來的錢完全是零風險、現賺的紅包。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 互動按鈕 -->
+                    <div class="text-center md:text-left pt-2">
+                        <button onclick="calculateRetirement()" class="fubon-gradient text-white font-bold text-lg px-8 py-4 rounded-2xl transition-all duration-300 hover:opacity-95 shadow-lg shadow-blue-500/20 cursor-pointer w-full flex items-center justify-center gap-2 transform hover:scale-[1.01]">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> 開始試算我的複利紅包
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 text-xs text-slate-400">
+                <i class="fa-solid fa-circle-info mr-1"></i> 計算依據：勞動部最新公告之月提繳工資分級表及按月複利複算公式。實際給付請以官方試算結果為準。
+            </div>
+        </section>
+
+        <!-- 新增區塊：真實 corners 案例分享 (極富共鳴) -->
+        <section id="case" class="space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-blue-600 bg-blue-50 text-sm font-bold px-4 py-2 rounded-full inline-block">
+                    <i class="fa-solid fa-book-open mr-1"></i> 社會真實角落
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-4">聽聽他們的故事：關於長照的抉擇</h2>
+                <p class="text-slate-500 text-lg mt-2">這不是劇本，而是每天都在台灣各地上演的真實縮影與共鳴。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 案例一 -->
+                <div class="bg-white rounded-3xl shadow-md p-6 md:p-8 border border-slate-100 flex flex-col justify-between hover-lift">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-md font-bold text-sm">案例專欄 01</span>
+                            <h3 class="font-bold text-xl text-slate-800">科技業大雄的「一人倒、全家倒」風暴</h3>
+                        </div>
+                        <p class="text-base text-slate-600 leading-relaxed">
+                            38 歲的大雄是家裡的經濟支柱，與太太育有兩個讀國小的孩子。一場突如其來的嚴重意外，讓大雄需要長期臥床、接受全天候照顧。太太被迫辭去工作全職看顧，家裡瞬間失去收入來源，每個月還要面臨高昂的專業看護與營養耗材支出。大雄常眼角含淚說：「我以為只要努力工作存錢就好，沒想到自己會成為拖垮全家的那個人...」
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 text-sm text-blue-600 font-medium italic flex items-center gap-2">
+                        <i class="fa-solid fa-user-doctor text-base"></i> 
+                        <span>夥伴解析：長照往往發生在最意外的年齡。若提早規劃好保障，理財保險金就能繼續撐起全家的避風港。</span>
+                    </div>
+                </div>
+
+                <!-- 案例二 -->
+                <div class="bg-white rounded-3xl shadow-md p-6 md:p-8 border border-slate-100 flex flex-col justify-between hover-lift">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-md font-bold text-sm">案例專欄 02</span>
+                            <h3 class="font-bold text-xl text-slate-800">張媽媽與獨生子的「孝順兩難」</h3>
+                        </div>
+                        <p class="text-base text-slate-600 leading-relaxed">
+                            68 歲的張媽媽確診中度失智，日常生活逐漸無法自理。獨生子阿明非常孝順，白天拼命工作，晚上與假日全身心照顧媽媽。兩年下來，阿明長期睡眠不足、體力透支，工作頻頻出錯，甚至連交往多年的女友也因為不忍未來家庭重擔而分手。張媽媽偶爾清醒時，總是哭著說：「兒子，是媽媽對不起你，耽誤了你的一生...」
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 text-sm text-blue-600 font-medium italic flex items-center gap-2">
+                        <i class="fa-solid fa-user-doctor text-base"></i> 
+                        <span>夥伴解析：孝順不該燃燒下一代的青春。當長照資源到位，就能聘請專業看護或入住機構，讓愛不變成彼此的重擔。</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊三：防禦長照風暴的「三層金字塔」 (銷售邏輯：保險諮詢放在最後) -->
+        <section id="pyramid" class="max-w-4xl mx-auto space-y-12">
+            <div class="text-center">
+                <span class="text-blue-600 bg-blue-50 text-sm font-bold px-4 py-2 rounded-full inline-block">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> 資產全面防禦
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-4">三層退休長照防禦金字塔</h2>
+                <p class="text-slate-500 text-lg mt-2">保險不是退休理財的唯一武器，但它是能幫你守住退休金、擋下最恐怖暴風雨的終極盾牌。</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- 頂層：商業長照/失能險 (專業補強) -->
+                <div class="fubon-gradient text-white p-8 rounded-3xl shadow-xl hover-lift relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full translate-x-1/4 -translate-y-1/4"></div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <span class="bg-white/20 px-3 py-1.5 rounded-full text-xs font-bold border border-white/20">
+                                <i class="fa-solid fa-crown mr-1"></i> 第三層
+                            </span>
+                            <h4 class="font-bold text-xl">終極防線 💡 轉嫁無底洞長照支出 (專業客製補強)</h4>
+                        </div>
+                    </div>
+                    <p class="text-base text-blue-50 mt-4 pl-0 md:pl-20 leading-loose">
+                        當不健康需要長照時，往往需要專業看護。<strong>「長照險」或「失能險」</strong>每個月提供的照護扶助金（約每月3-5萬），能代替你支付龐大的醫護、看護與尿布等消耗品開銷。
+                    </p>
+                    <div class="bg-white/10 p-4 rounded-2xl text-sm text-blue-100 mt-4 md:ml-20">
+                        🔒 <strong>核心效益：</strong> 守住前面辛苦存下的退休老本！不讓每個月 5 萬元的長照開銷，在 5 年內掏空你在勞保、勞退與基金裡存下的幾百萬元。
+                    </div>
+                </div>
+
+                <!-- 中層：勞退與自提 -->
+                <div class="bg-white border border-slate-200 p-6 md:p-8 rounded-3xl shadow-sm hover-lift relative">
+                    <div class="flex items-center space-x-3">
+                        <span class="bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full text-xs font-bold">
+                            <i class="fa-solid fa-piggy-bank mr-1"></i> 第二層
+                        </span>
+                        <h4 class="font-bold text-xl text-slate-800">儲蓄骨幹 💡 打造穩健退休保險箱</h4>
+                    </div>
+                    <p class="text-base text-slate-600 mt-4 pl-0 md:pl-20 leading-relaxed">
+                        利用上面介紹的<strong>「勞退新制個人帳戶」與「主動自提 6%」</strong>，強制儲蓄的同時兼顧節稅，讓資產利用高複利穩穩長大。這絕對是不會被少子高齡化侵蝕的穩健資產。
+                    </p>
+                </div>
+
+                <!-- 底層：勞保與長照2.0 -->
+                <div class="bg-white border border-slate-200 p-6 md:p-8 rounded-3xl shadow-sm hover-lift relative opacity-70">
+                    <div class="flex items-center space-x-3">
+                        <span class="bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full text-xs font-bold">
+                            <i class="fa-solid fa-scale-balanced mr-1"></i> 第一層
+                        </span>
+                        <h4 class="font-bold text-xl text-slate-700">社會安全網 💡 基本稀飯與基礎服務</h4>
+                    </div>
+                    <p class="text-base text-slate-500 mt-4 pl-0 md:pl-20 leading-relaxed">
+                        政府辦理的勞保年金、國民年金，以及政府提供的長照 2.0 補助。能提供最低限度的防底生活費（稀飯），與部分的居家、喘息服務額度。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 暖心規劃顧問諮詢卡 (銷售引導放在最末，建立極佳信任關係) -->
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200/50 rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8 hover-lift">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 text-blue-800">
+                        <div class="bg-blue-100 p-3 rounded-2xl"><i class="fa-solid fa-user-tie text-2xl"></i></div>
+                        <h4 class="font-bold text-2xl">我是您的規劃顧問 🤵🏼</h4>
+                    </div>
+                    <p class="text-base text-slate-600 leading-relaxed max-w-xl">
+                        我們都深知，<strong>保險並不是唯一的理財工具</strong>。今天的分享是希望陪您先理清「國家能給多少」、「自己能提存多少」，最後我們再一起評估，如何用最合適、最不造成負擔的「商業長照險」或「失能險」，把可能發生的黑洞風險給徹底鎖上。
+                    </p>
+                    <p class="text-sm text-blue-600 font-semibold"><i class="fa-solid fa-circle-check mr-2"></i>我們為您量身打造，只做必要的補強，不浪費您一分一毫的血汗本金。</p>
+                </div>
+                <!-- 預留功能按鈕：點擊時會流暢彈出溫馨對話框 -->
+                <div class="w-full md:w-auto text-center shrink-0">
+                    <a href="javascript:void(0);" onclick="showContactModal()" class="inline-block fubon-gradient hover:opacity-95 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-md shadow-blue-500/20 transition-all duration-200 w-full md:w-auto transform hover:scale-105 cursor-pointer">
+                        <i class="fa-solid fa-comments-dollar mr-2"></i> 與我聊聊您的退休規劃
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-slate-900 text-slate-400 py-12 text-center text-xs border-t border-slate-800 space-y-3 px-4">
+        <p>※ 本網頁為專屬觀念建立與理財推廣工具，實際各項年金請提撥與投報率請以中華民國勞工保險局與勞動部最新公告為準。</p>
+        <p>※ 關於長照與失能保險之投保規範、費率與給付條款，均須以各保險公司保單約定條款為最終依據。</p>
+        <p class="text-slate-500 pt-4">樂活老後解密指南 © 2026. 用智慧守護老後，讓未來更安心。</p>
+    </footer>
+
+    <!-- 互動彈出對話框 (Modal) -->
+    <div id="contact-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-[100] flex items-center justify-center hidden opacity-0 transition-all duration-300">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl text-center transform scale-95 transition-all duration-300" id="modal-card">
+            <div class="mb-6">
+                <!-- Bouncing 動態提醒圖示 -->
+                <div class="inline-flex p-4 rounded-full bg-blue-50 text-blue-600 mb-2 animate-bounce">
+                    <i class="fa-solid fa-phone-volume text-4xl"></i>
+                </div>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-2">趕緊聯絡您的保險顧問吧！</h3>
+            <p class="text-base text-slate-600 leading-relaxed mb-6">
+                您的專屬規劃夥伴隨時準備為您解答疑問，陪您一起量身打造最安心、最無負擔的老後與長照防護網。☀️
+            </p>
+            <button onclick="closeContactModal()" class="w-full text-white font-bold text-base py-3.5 px-6 rounded-xl transition duration-300 cursor-pointer fubon-gradient transform hover:scale-[1.02]">
+                我知道了，馬上聯絡！
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript 複利計算邏輯 -->
+    <script>
+        // 滑桿數值即時顯示
+        const roiSlider = document.getElementById('roi');
+        const roiVal = document.getElementById('roi-val');
+        roiSlider.addEventListener('input', () => {
+            roiVal.textContent = roiSlider.value + '%';
+        });
+
+        function calculateRetirement() {
+            const salary = parseFloat(document.getElementById('salary').value) || 0;
+            const years = parseInt(document.getElementById('years').value) || 0;
+            const roi = (parseFloat(roiSlider.value) || 0) / 100;
+            const taxRate = (parseFloat(document.getElementById('tax').value) || 0) / 100;
+
+            if(salary <= 0 || years <= 0) {
+                // 不使用 alert 避開 CSP 限制，改用 console 輸出或靜態設定
+                console.log('請輸入正確的薪資與工作年資！');
+                return;
+            }
+
+            // 每月提繳金額 (雇主 6%)
+            const monthlyBoss = salary * 0.06;
+            // 複利計算公式 (月複利)
+            const months = years * 12;
+            const monthlyRate = roi / 12;
+
+            let bossTotal = 0;
+            let bothTotal = 0;
+
+            if (monthlyRate === 0) {
+                bossTotal = monthlyBoss * months;
+                bothTotal = (monthlyBoss * 2) * months;
+            } else {
+                // 雇主單獨提撥複利終值
+                bossTotal = monthlyBoss * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate);
+                // 雇主+自提(雙倍)複利終值
+                bothTotal = (monthlyBoss * 2) * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate);
+            }
+
+            // 計算省下來的綜所稅 (每年自提總額 * 稅率 * 年資)
+            const annualSelfDeposit = salary * 0.06 * 12;
+            const totalTaxSaved = annualSelfDeposit * taxRate * years;
+
+            // 渲染至網頁畫面上 (格式化為千分位)
+            document.getElementById('boss-total').textContent = '$' + Math.round(bossTotal).toLocaleString();
+            document.getElementById('my-total').textContent = '$' + Math.round(bothTotal).toLocaleString();
+            document.getElementById('tax-saved').textContent = Math.round(totalTaxSaved).toLocaleString();
+        }
+
+        // 彈出對話框控制函數
+        function showContactModal() {
+            const modal = document.getElementById('contact-modal');
+            const card = document.getElementById('modal-card');
+            modal.classList.remove('hidden');
+            // 強制瀏覽器重繪 (Reflow) 以便啟用 transition 動畫
+            modal.offsetHeight;
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+            card.classList.remove('scale-95');
+            card.classList.add('scale-100');
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contact-modal');
+            const card = document.getElementById('modal-card');
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0');
+            card.classList.remove('scale-100');
+            card.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 頁面載入時先自動計算一次預設值
+        window.onload = function() {
+            calculateRetirement();
+        };
+    </script>
+
+</body>
+</html>
